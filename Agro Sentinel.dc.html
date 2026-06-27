@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;background:#F4F7F2;color:#15231E;-webkit-font-smoothing:antialiased}
+  ::selection{background:#3DDC84;color:#0B3B2E}
+  @keyframes scanSweep{0%{transform:translateX(-30%)}100%{transform:translateX(360%)}}
+  @keyframes pulseRing{0%{transform:scale(.6);opacity:.8}70%{opacity:0}100%{transform:scale(2.6);opacity:0}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes drawLine{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes revealUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @keyframes gridShift{from{background-position:0 0}to{background-position:0 -40px}}
+</style>
+</helmet>
+
+<sc-if value="{{ isLandLavoura }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x:hidden;background:#F4F7F2">
+
+  <header style="position:sticky;top:0;z-index:50;background:rgba(11,59,46,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(61,220,132,.14)">
+    <div style="max-width:1240px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <div style="display:flex;align-items:center;gap:11px;cursor:pointer" onClick="{{ goLanding }}">
+        <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3DDC84,#146B45);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(61,220,132,.35)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.4" fill="#0B3B2E"/><circle cx="12" cy="12" r="8.4" stroke="#0B3B2E" stroke-width="1.6" stroke-dasharray="3 4"/></svg>
+        </div>
+        <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#F4F7F2;letter-spacing:-.02em">Agro Sentinel</span>
+      </div>
+      <nav style="display:flex;align-items:center;gap:30px">
+        <a href="#desafio" style="color:#C7D8CE;text-decoration:none;font-size:14.5px;font-weight:500">Desafio</a>
+        <a href="#como" style="color:#C7D8CE;text-decoration:none;font-size:14.5px;font-weight:500">Como funciona</a>
+        <a href="#sinais" style="color:#C7D8CE;text-decoration:none;font-size:14.5px;font-weight:500">Sinais</a>
+        <a href="#publico" style="color:#C7D8CE;text-decoration:none;font-size:14.5px;font-weight:500">Para quem é</a>
+        <span onClick="{{ goProduto }}" style="color:#3DDC84;cursor:pointer;font-size:14.5px;font-weight:600">A plataforma</span>
+      </nav>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:3px">
+          <span style="padding:7px 15px;border-radius:100px;font-size:13px;font-weight:600;background:#3DDC84;color:#0B3B2E">Lavoura</span>
+          <span onClick="{{ segToAnimal }}" style="padding:7px 15px;border-radius:100px;font-size:13px;font-weight:600;color:#C7D8CE;cursor:pointer">Vida Animal</span>
+        </div>
+        <button onClick="{{ goProduto }}" style="font-family:'Hanken Grotesk';border:none;cursor:pointer;background:#3DDC84;color:#0B3B2E;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:11px;box-shadow:0 6px 18px rgba(61,220,132,.3)">Solicitar demonstração</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section style="position:relative;background:radial-gradient(120% 90% at 80% -10%,#16553d 0%,#0B3B2E 45%,#0a2b20 100%);color:#F4F7F2;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:.5;pointer-events:none">
+      <svg width="100%" height="100%" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none">
+        <g stroke="#3DDC84" stroke-width="1" opacity="0.22">
+          <ellipse cx="280" cy="420" rx="520" ry="200"/>
+          <ellipse cx="280" cy="420" rx="410" ry="150"/>
+          <ellipse cx="280" cy="420" rx="300" ry="104"/>
+          <ellipse cx="280" cy="420" rx="190" ry="62"/>
+          <ellipse cx="1180" cy="120" rx="420" ry="180"/>
+          <ellipse cx="1180" cy="120" rx="300" ry="120"/>
+          <ellipse cx="1180" cy="120" rx="180" ry="66"/>
+        </g>
+      </svg>
+    </div>
+    <div style="position:absolute;inset:0;opacity:.4;background-image:linear-gradient(rgba(61,220,132,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,132,.06) 1px,transparent 1px);background-size:40px 40px;animation:gridShift 9s linear infinite;pointer-events:none"></div>
+
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:74px 32px 92px;display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(61,220,132,.32);border-radius:100px;background:rgba(61,220,132,.08);margin-bottom:26px">
+          <span style="width:8px;height:8px;border-radius:50%;background:#3DDC84;animation:blink 1.8s ease-in-out infinite"></span>
+          <span style="font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.16em;color:#9be8bf;text-transform:uppercase">Inteligência agrícola em tempo real</span>
+        </div>
+        <h1 style="font-family:'Bricolage Grotesque';font-weight:700;font-size:68px;line-height:.98;letter-spacing:-.035em;margin:0 0 24px">Enxergue o risco da lavoura <span style="color:#3DDC84">antes</span> que vire prejuízo.</h1>
+        <p style="font-size:18.5px;line-height:1.6;color:#bcd1c5;max-width:500px;margin:0 0 34px">O Agro Sentinel transforma dados de satélite, clima e sensores em decisões práticas: qual área inspecionar, qual risco existe e por que agir agora.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px">
+          <button onClick="{{ goProduto }}" style="font-family:'Hanken Grotesk';cursor:pointer;border:none;background:#3DDC84;color:#0B3B2E;font-weight:700;font-size:16px;padding:16px 26px;border-radius:13px;box-shadow:0 10px 30px rgba(61,220,132,.32)">Solicitar demonstração →</button>
+          <button onClick="{{ goProduto }}" style="font-family:'Hanken Grotesk';cursor:pointer;background:rgba(255,255,255,.06);color:#F4F7F2;border:1px solid rgba(255,255,255,.18);font-weight:600;font-size:16px;padding:16px 26px;border-radius:13px">Conhecer a plataforma ↗</button>
+        </div>
+        <div style="display:flex;gap:26px;flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:#bcd1c5"><span style="color:#3DDC84">✓</span> Decisões mais rápidas</span>
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:#bcd1c5"><span style="color:#3DDC84">✓</span> Inspeções precisas</span>
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:#bcd1c5"><span style="color:#3DDC84">✓</span> Menos perdas no campo</span>
+        </div>
+      </div>
+
+      <!-- HERO DASHBOARD MOCK -->
+      <div style="position:relative">
+        <div style="background:rgba(8,38,28,.66);border:1px solid rgba(61,220,132,.2);border-radius:24px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);backdrop-filter:blur(8px)">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px 12px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#3DDC84,#146B45)"></div>
+              <span style="font-size:13px;font-weight:600;color:#eaf4ee">Agro Sentinel</span>
+            </div>
+            <span style="display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono';font-size:10.5px;color:#9be8bf"><span style="width:6px;height:6px;border-radius:50%;background:#3DDC84;animation:blink 1.6s infinite"></span>ATUALIZADO AGORA</span>
+          </div>
+          <div style="background:#0d2e22;border:1px solid rgba(61,220,132,.12);border-radius:16px;padding:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <div>
+                <div style="font-size:11px;color:#7fa593">Fazenda Horizonte</div>
+                <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:17px;color:#F4F7F2">Visão geral da safra</div>
+              </div>
+              <span style="font-family:'JetBrains Mono';font-size:10px;background:rgba(61,220,132,.14);color:#9be8bf;padding:5px 10px;border-radius:8px">SOJA 2026</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px">
+              <div style="background:#0b271d;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:11px"><div style="font-size:9.5px;color:#7fa593">Monitoradas</div><div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;color:#fff">12<span style="font-size:10px;color:#7fa593;font-weight:400"> talhões</span></div><div style="font-family:'JetBrains Mono';font-size:9px;color:#3DDC84">● ativo</div></div>
+              <div style="background:#0b271d;border:1px solid rgba(245,185,66,.2);border-radius:11px;padding:11px"><div style="font-size:9.5px;color:#7fa593">Em atenção</div><div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;color:#fff">03<span style="font-size:10px;color:#7fa593;font-weight:400"> talh.</span></div><div style="font-family:'JetBrains Mono';font-size:9px;color:#F5B942">● revisar</div></div>
+              <div style="background:#0b271d;border:1px solid rgba(217,79,79,.24);border-radius:11px;padding:11px"><div style="font-size:9.5px;color:#7fa593">Risco alto</div><div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;color:#fff">01<span style="font-size:10px;color:#7fa593;font-weight:400"> talh.</span></div><div style="font-family:'JetBrains Mono';font-size:9px;color:#D94F4F">● prioridade</div></div>
+            </div>
+            <div style="position:relative;background:#0b271d;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px;overflow:hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px"><span style="font-size:10px;color:#7fa593">Mapa de risco — Setor sul</span><span style="font-family:'JetBrains Mono';font-size:9px;color:#7fa593">SENTINEL-2</span></div>
+              <div style="position:relative;border-radius:9px;overflow:hidden">
+                <svg width="100%" viewBox="0 0 600 300" style="display:block">
+                  <polygon points="30,30 200,22 192,142 24,150" fill="#2E9B5E"/>
+                  <polygon points="200,22 360,28 352,150 192,142" fill="#3DBE74"/>
+                  <polygon points="360,28 575,40 568,162 352,150" fill="#E6C15A"/>
+                  <polygon points="24,150 192,142 200,288 30,296" fill="#D9584F"/>
+                  <polygon points="192,142 352,150 360,282 200,288" fill="#34A968"/>
+                  <polygon points="352,150 568,162 575,272 360,282" fill="#2B9159"/>
+                  <g fill="#0b271d" font-family="JetBrains Mono" font-size="13" opacity="0.65">
+                    <text x="100" y="92">01</text><text x="268" y="92">02</text><text x="455" y="100">03</text>
+                    <text x="100" y="222">04</text><text x="268" y="222">05</text><text x="455" y="226">06</text>
+                  </g>
+                </svg>
+                <div style="position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(61,220,132,.5),transparent);filter:blur(2px);animation:scanSweep 3.4s linear infinite"></div>
+                <div style="position:absolute;left:19%;top:72%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(217,79,79,.5)"></div>
+                <div style="position:absolute;left:19%;top:72%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:rgba(217,79,79,.6);animation:pulseRing 2s ease-out infinite"></div>
+              </div>
+              <div style="display:flex;gap:14px;margin-top:9px;font-size:9.5px;color:#9bb6a8">
+                <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:2px;background:#34A968"></span>Saudável</span>
+                <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:2px;background:#E6C15A"></span>Atenção</span>
+                <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:2px;background:#D9584F"></span>Risco</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px">
+              <div style="background:#0b271d;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:11px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:9.5px;color:#7fa593">Vigor vegetal</span><span style="font-family:'JetBrains Mono';font-size:9.5px;color:#3DDC84">+12,4%</span></div>
+                <svg width="100%" height="46" viewBox="0 0 260 56" preserveAspectRatio="none">
+                  <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC84" stop-opacity="0.32"/><stop offset="1" stop-color="#3DDC84" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0,46 L20,44 L40,47 L60,40 L80,42 L100,34 L120,37 L140,28 L160,30 L180,22 L200,25 L220,16 L240,12 L260,6 L260,56 L0,56 Z" fill="url(#vg)"/>
+                  <path d="M0,46 L20,44 L40,47 L60,40 L80,42 L100,34 L120,37 L140,28 L160,30 L180,22 L200,25 L220,16 L240,12 L260,6" fill="none" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="640" style="animation:drawLine 2.6s ease forwards"/>
+                </svg>
+              </div>
+              <div style="background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.28);border-radius:11px;padding:11px;display:flex;flex-direction:column;justify-content:center">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="width:16px;height:16px;border-radius:5px;background:#F5B942;color:#3a2a06;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center">!</span><span style="font-size:11px;font-weight:600;color:#F5B942">Alerta de atenção</span></div>
+                <div style="font-size:11px;color:#cfe0d5;line-height:1.35">Talhão 04 precisa de inspeção em campo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- data source ticker -->
+    <div style="position:relative;border-top:1px solid rgba(61,220,132,.14);background:rgba(8,38,28,.5);overflow:hidden;padding:16px 0">
+      <div style="display:flex;width:max-content;gap:48px;animation:marquee 26s linear infinite;will-change:transform">
+        <div style="display:flex;gap:48px">{{ tickerA }}</div>
+        <div style="display:flex;gap:48px">{{ tickerB }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESAFIO -->
+  <section id="desafio" style="max-width:1240px;margin:0 auto;padding:110px 32px 30px">
+    <div style="text-align:center;max-width:840px;margin:0 auto 60px" data-reveal>
+      <div style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;color:#146B45;text-transform:uppercase;margin-bottom:18px">O desafio no campo</div>
+      <h2 style="font-family:'Bricolage Grotesque';font-weight:700;font-size:46px;line-height:1.04;letter-spacing:-.03em;margin:0 0 20px">O problema não é só falta de dados. <span style="color:#146B45">É descobrir tarde demais.</span></h2>
+      <p style="font-size:18px;color:#52615A;line-height:1.6;margin:0">Quando a lavoura dá sinais de risco e ninguém os enxerga a tempo, a decisão vira reação, o custo aumenta e a perda se espalha.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+      <sc-for list="{{ problemas }}" as="p" hint-placeholder-count="3">
+        <div data-reveal style="background:#fff;border:1px solid #e4ece5;border-radius:18px;padding:30px 28px;box-shadow:0 1px 2px rgba(11,59,46,.04)">
+          <div style="font-family:'JetBrains Mono';font-size:13px;color:#3DDC84;background:#0B3B2E;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:20px">{{ p.n }}</div>
+          <h3 style="font-family:'Bricolage Grotesque';font-weight:600;font-size:20px;margin:0 0 10px;letter-spacing:-.01em">{{ p.t }}</h3>
+          <p style="font-size:15px;color:#52615A;line-height:1.6;margin:0">{{ p.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como" style="max-width:1240px;margin:0 auto;padding:90px 32px">
+    <div style="display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start">
+      <div data-reveal style="position:sticky;top:100px">
+        <div style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;color:#146B45;text-transform:uppercase;margin-bottom:18px">Como funciona</div>
+        <h2 style="font-family:'Bricolage Grotesque';font-weight:700;font-size:44px;line-height:1.02;letter-spacing:-.03em;margin:0 0 18px">Dados do campo que viram <span style="color:#146B45">prioridade de ação.</span></h2>
+        <p style="font-size:17px;color:#52615A;line-height:1.6;margin:0 0 26px">O Agro Sentinel conecta fontes de informação que normalmente ficam separadas e traduz a leitura técnica em decisões claras para o dia a dia.</p>
+        <span onClick="{{ goProduto }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#146B45;border-bottom:2px solid #3DDC84;padding-bottom:3px">Explorar a plataforma →</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ passos }}" as="s" hint-placeholder-count="4">
+          <div data-reveal style="display:flex;gap:18px;background:#fff;border:1px solid #e4ece5;border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(11,59,46,.04)">
+            <div style="flex:none;font-family:'JetBrains Mono';font-weight:600;font-size:14px;color:#fff;background:linear-gradient(135deg,#146B45,#0B3B2E);width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center">{{ s.n }}</div>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque';font-weight:600;font-size:19px;margin:0 0 6px">{{ s.t }}</h3>
+              <p style="font-size:15px;color:#52615A;line-height:1.55;margin:0">{{ s.d }}</p>
+            </div>
+          </div>
+        </sc-for>
+        <div data-reveal style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0B3B2E;border-radius:16px;padding:22px 26px;color:#cfe0d5;flex-wrap:wrap">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600"><span style="font-family:'JetBrains Mono';color:#3DDC84">SAT</span>Satélite</span>
+          <span style="color:#3DDC84">→</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600"><span style="font-family:'JetBrains Mono';color:#3DDC84">CLI</span>Clima</span>
+          <span style="color:#3DDC84">→</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600"><span style="font-family:'JetBrains Mono';color:#3DDC84">SEN</span>Sensores</span>
+          <span style="color:#3DDC84">→</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600"><span style="font-family:'JetBrains Mono';color:#3DDC84">IA</span>Análise</span>
+          <span style="color:#3DDC84">→</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#3DDC84"><span style="font-family:'JetBrains Mono'">OK</span>Decisão</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTAS EXPLICÁVEIS -->
+  <section style="position:relative;background:linear-gradient(160deg,#0B3B2E,#0a2b20);color:#F4F7F2;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:.4;background-image:linear-gradient(rgba(61,220,132,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,132,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none"></div>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div data-reveal>
+        <div style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;color:#3DDC84;text-transform:uppercase;margin-bottom:18px">Alertas explicáveis</div>
+        <h2 style="font-family:'Bricolage Grotesque';font-weight:700;font-size:46px;line-height:1.02;letter-spacing:-.03em;margin:0 0 20px">Não apenas detectamos. <span style="color:#3DDC84">Explicamos o que significa.</span></h2>
+        <p style="font-size:17.5px;color:#bcd1c5;line-height:1.6;margin:0 0 28px">Em vez de entregar só um índice técnico, o Agro Sentinel organiza os sinais e deixa claro por que uma área deve ser priorizada — sem prometer diagnóstico automático de pragas ou doenças.</p>
+        <blockquote style="margin:0;border-left:3px solid #3DDC84;padding:6px 0 6px 20px;font-size:17px;color:#eaf4ee;line-height:1.5;font-style:italic">"O Agro Sentinel não substitui o agrônomo. Ele ajuda a equipe técnica a chegar primeiro onde a atenção é mais necessária."</blockquote>
+      </div>
+      <div data-reveal style="background:#fff;color:#15231E;border-radius:22px;padding:28px;box-shadow:0 40px 70px -30px rgba(0,0,0,.5)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <span style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;color:#C68A12;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#F5B942;animation:blink 1.6s infinite"></span>Alerta de atenção</span>
+          <span style="font-size:12px;color:#8a988f">há 18 min</span>
+        </div>
+        <h3 style="font-family:'Bricolage Grotesque';font-weight:700;font-size:30px;color:#0B3B2E;margin:0 0 6px;letter-spacing:-.02em">Talhão 04</h3>
+        <p style="font-size:14.5px;color:#52615A;margin:0 0 18px">Alteração relevante identificada na evolução do talhão.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+          <div style="display:flex;align-items:center;gap:13px;background:#FBF3E3;border-radius:12px;padding:13px 15px"><span style="flex:none;width:30px;height:30px;border-radius:8px;background:#F5B942;color:#3a2a06;font-weight:800;display:flex;align-items:center;justify-content:center">↓</span><div><div style="font-weight:700;font-size:14.5px">Queda de vigor</div><div style="font-size:12.5px;color:#52615A">Detectada nos últimos 7 dias</div></div></div>
+          <div style="display:flex;align-items:center;gap:13px;background:#FBF3E3;border-radius:12px;padding:13px 15px"><span style="flex:none;width:30px;height:30px;border-radius:8px;background:#F5B942;color:#3a2a06;font-weight:800;display:flex;align-items:center;justify-content:center">☀</span><div><div style="font-weight:700;font-size:14.5px">Baixa precipitação acumulada</div><div style="font-size:12.5px;color:#52615A">Condição de atenção climática</div></div></div>
+          <div style="display:flex;align-items:center;gap:13px;background:#EEF5EE;border-radius:12px;padding:13px 15px"><span style="flex:none;width:30px;height:30px;border-radius:8px;background:#146B45;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">≡</span><div><div style="font-weight:700;font-size:14.5px">Desenvolvimento abaixo do padrão</div><div style="font-size:12.5px;color:#52615A">Comparado ao histórico do talhão</div></div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:#FBF3E3;border-radius:12px;padding:13px 16px;margin-bottom:14px"><span style="font-size:13px;color:#52615A">Prioridade recomendada</span><span style="font-weight:700;font-size:14px;color:#C68A12">Inspeção em campo</span></div>
+        <button onClick="{{ goProduto }}" style="width:100%;font-family:'Hanken Grotesk';cursor:pointer;border:none;background:#146B45;color:#fff;font-weight:700;font-size:15.5px;padding:15px;border-radius:13px">Ver área no mapa →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINAIS MONITORADOS -->
+  <section id="sinais" style="max-width:1240px;margin:0 auto;padding:104px 32px">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:46px" data-reveal>
+      <div style="max-width:620px">
+        <div style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;color:#146B45;text-transform:uppercase;margin-bottom:18px">Sinais monitorados</div>
+        <h2 style="font-family:'Bricolage Grotesque';font-weight:700;font-size:44px;line-height:1.04;letter-spacing:-.03em;margin:0">A plataforma acompanha os sinais que antecipam a perda.</h2>
+      </div>
+      <p style="font-size:15.5px;color:#52615A;max-width:340px;margin:0;line-height:1.6">Cada sinal é cruzado com o histórico do talhão para virar um nível de risco e uma prioridade de inspeção.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+      <sc-for list="{{ sinais }}" as="g" hint-placeholder-count="8">
+        <div data-reveal style="background:#fff;border:1px solid #e4ece5;border-radius:16px;padding:22px;box-shadow:0 1px 2px rgba(11,59,46,.04)">
+          <span style="display:inline-flex;width:9px;height:9px;border-radius:3px;margin-bottom:18px;background:{{ g.dot }}"></span>
+          <h3 style="font-family:'Bricolage Grotesque';font-weight:600;font-size:16.5px;margin:0 0 8px;line-height:1.2">{{ g.t }}</h3>
+          <p style="font-size:13.5px;color:#52615A;line-height:1.5;margin:0">{{ g.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É -->
+  <section id="publico" style="background:#EEF3EC;border-top:1px solid #e0e8e0;border-bottom:1px solid #e0e8e0">
+    <div style="max-width:1240px;margin:0 auto;padding:96px 32px">
+      <div style="text-align:center;max-width:720px;margin:0 auto 50px" data-reveal>
+        <div style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;color:#146B45;text-transform:uppercase;margin-bottom:18px">Para quem é</div>
+        <h2 style="font-family:'Bricolage Grotesque';font-weight:700;font-size:44px;line-height:1.04;letter-spacing:-.03em;margin:0">Feito para quem decide no campo todos os dias.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <sc-for list="{{ publico }}" as="u" hint-placeholder-count="6">
+          <div data-reveal style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e4ece5;border-radius:16px;padding:22px 24px">
+            <span style="flex:none;font-family:'JetBrains Mono';font-size:13px;font-weight:600;color:#146B45">{{ u.n }}</span>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque';font-weight:600;font-size:17px;margin:0 0 3px">{{ u.t }}</h3>
+              <p style="font-size:13.5px;color:#52615A;margin:0">{{ u.d }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="max-width:1240px;margin:0 auto;padding:104px 32px">
+    <div data-reveal style="position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,#16553d,#0B3B2E 55%);border-radius:30px;padding:72px 60px;color:#F4F7F2">
+      <div style="position:absolute;right:-60px;top:-60px;width:340px;height:340px;opacity:.5;animation:spinSlow 40s linear infinite">
+        <svg width="340" height="340" viewBox="0 0 340 340" fill="none"><g stroke="#3DDC84" stroke-width="1" opacity="0.3"><circle cx="170" cy="170" r="150" stroke-dasharray="4 6"/><circle cx="170" cy="170" r="110"/><circle cx="170" cy="170" r="70" stroke-dasharray="2 5"/></g></svg>
+      </div>
+      <div style="position:relative;max-width:680px">
+        <h2 style="font-family:'Bricolage Grotesque';font-weight:700;font-size:52px;line-height:1;letter-spacing:-.035em;margin:0 0 20px">Não é apenas um mapa. É inteligência que mostra <span style="color:#3DDC84">onde agir primeiro.</span></h2>
+        <p style="font-size:18px;color:#bcd1c5;line-height:1.6;margin:0 0 32px;max-width:560px">Agende uma demonstração e veja, com os talhões da sua propriedade, como o Agro Sentinel prioriza inspeções antes que a perda aconteça.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <button onClick="{{ goProduto }}" style="font-family:'Hanken Grotesk';cursor:pointer;border:none;background:#3DDC84;color:#0B3B2E;font-weight:700;font-size:16px;padding:16px 28px;border-radius:13px;box-shadow:0 10px 30px rgba(61,220,132,.3)">Solicitar demonstração →</button>
+          <button onClick="{{ goProduto }}" style="font-family:'Hanken Grotesk';cursor:pointer;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#F4F7F2;font-weight:600;font-size:16px;padding:16px 28px;border-radius:13px">Ver a plataforma ↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid #e0e8e0">
+    <div style="max-width:1240px;margin:0 auto;padding:46px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#3DDC84,#146B45)"></div>
+        <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:17px;color:#0B3B2E">Agro Sentinel</span>
+      </div>
+      <p style="font-size:13px;color:#8a988f;margin:0;max-width:440px">Plataforma de inteligência agrícola. Identifica sinais, anomalias e níveis de risco para orientar a inspeção de campo — não substitui a avaliação técnica do agrônomo.</p>
+      <span style="font-family:'JetBrains Mono';font-size:12px;color:#8a988f">© 2026 Agro Sentinel</span>
+    </div>
+  </footer>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLandAnimal }}" hint-placeholder-val="{{ true }}">
+{{ animalLanding }}
+</sc-if>
+
+<sc-if value="{{ isProduto }}" hint-placeholder-val="{{ true }}">
+{{ produtoView }}
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view: 'landing', segment: 'lavoura' };
+
+  go(v){ return () => { this.setState({ view: v }); try { window.scrollTo({ top:0 }); } catch(e){ window.scrollTo(0,0); } }; }
+  segTo(v){ return () => { this.setState({ segment: v }); try { window.scrollTo({ top:0 }); } catch(e){ window.scrollTo(0,0); } }; }
+  goSeg(view, segment){ return () => { this.setState({ view, segment }); try { window.scrollTo({ top:0 }); } catch(e){ window.scrollTo(0,0); } }; }
+
+  componentDidMount(){ this.revealAll(); this.startClock(); }
+  componentDidUpdate(){ this.revealAll(); this.startClock(); }
+  componentWillUnmount(){ if(this._clock) clearInterval(this._clock); }
+
+  revealAll(){
+    // Scroll events + IntersectionObserver are unreliable in this host, so reveal
+    // on mount with a capped per-element stagger. Content is always visible.
+    const els = document.querySelectorAll('[data-reveal]:not([data-seen])');
+    els.forEach((el, i) => {
+      el.setAttribute('data-seen','1');
+      el.style.opacity = '';
+      el.style.animation = 'revealUp .65s cubic-bezier(.2,.7,.2,1) ' + (Math.min(i, 7) * 0.06) + 's both';
+    });
+  }
+
+  startClock(){
+    if(this._clock) clearInterval(this._clock);
+    const upd=()=>{ const e=document.getElementById('as-clock'); if(e){ const d=new Date(); e.textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); } };
+    upd(); this._clock=setInterval(upd,1000);
+  }
+
+  chip(label){ return React.createElement('span',{style:{display:'flex',alignItems:'center',gap:'9px',fontFamily:'JetBrains Mono',fontSize:'12px',color:'#bcd1c5',whiteSpace:'nowrap',textTransform:'uppercase',letterSpacing:'.08em'}},
+    React.createElement('span',{style:{width:'7px',height:'7px',borderRadius:'50%',background:'#3DDC84'}}), label); }
+
+  renderVals(){
+    const ticker = ['Imagens de satélite','Dados climáticos','Sensores de solo','Sensores ambientais','Índices de vegetação','Inspeção de campo','Análise por IA','Histórico do talhão'];
+    const tickerEls = ticker.map((t,i)=>React.createElement('span',{key:i,style:{display:'flex',alignItems:'center',gap:'9px',fontFamily:'JetBrains Mono',fontSize:'12px',color:'#9bb6a8',whiteSpace:'nowrap',textTransform:'uppercase',letterSpacing:'.08em'}}, React.createElement('span',{style:{width:'7px',height:'7px',borderRadius:'50%',background:'#3DDC84'}}), t));
+
+    return {
+      isLanding: this.state.view==='landing',
+      isLandLavoura: this.state.view==='landing' && this.state.segment==='lavoura',
+      isLandAnimal: this.state.view==='landing' && this.state.segment==='animal',
+      isProduto: this.state.view==='produto',
+      goLanding: this.goSeg('landing','lavoura'),
+      goProduto: this.go('produto'),
+      segToAnimal: this.goSeg('landing','animal'),
+      segToLavoura: this.goSeg('landing','lavoura'),
+      animalLanding: this.buildAnimalLanding(),
+      tickerA: React.createElement(React.Fragment,null,tickerEls),
+      tickerB: React.createElement(React.Fragment,null,tickerEls.map((e,i)=>React.cloneElement(e,{key:'b'+i}))),
+
+      problemas: [
+        { n:'01', t:'Problemas invisíveis no início', d:'Queda de vigor, estresse hídrico e falhas de desenvolvimento evoluem antes de ficarem visíveis a olho nu.' },
+        { n:'02', t:'Inspeção sem prioridade', d:'Sem dados organizados, a equipe perde tempo procurando onde está o problema e qual área merece atenção primeiro.' },
+        { n:'03', t:'Intervenções caras e tardias', d:'Quando o dano já se espalhou, aumentam o custo de controle, o retrabalho e o risco de perda de produtividade.' }
+      ],
+      passos: [
+        { n:'01', t:'Coletamos os sinais', d:'Satélite, clima, sensores e registros da área agrícola reunidos em um só lugar.' },
+        { n:'02', t:'Identificamos anomalias', d:'A plataforma compara a evolução dos talhões e detecta alterações relevantes.' },
+        { n:'03', t:'Classificamos o risco', d:'Os dados viram zonas de atenção e níveis de risco fáceis de entender.' },
+        { n:'04', t:'Indicamos onde agir', d:'Você recebe o talhão, o motivo da alteração e a prioridade de inspeção.' }
+      ],
+      sinais: [
+        { t:'Queda de vigor vegetativo', d:'Perda de vitalidade da cultura ao longo do tempo.', dot:'#D94F4F' },
+        { t:'Estresse hídrico', d:'Sinais de falta de água na zona da raiz.', dot:'#F5B942' },
+        { t:'Risco climático', d:'Eventos e condições adversas acumuladas.', dot:'#F5B942' },
+        { t:'Alterações na vegetação', d:'Mudanças no padrão de cobertura vegetal.', dot:'#3DDC84' },
+        { t:'Possível risco fitossanitário', d:'Anomalias que sugerem inspeção em campo.', dot:'#D94F4F' },
+        { t:'Falhas de desenvolvimento', d:'Áreas com crescimento abaixo do esperado.', dot:'#F5B942' },
+        { t:'Zonas de menor desempenho', d:'Setores com produtividade potencial reduzida.', dot:'#3DDC84' },
+        { t:'Evolução do crescimento', d:'Acompanhamento contínuo do avanço da cultura.', dot:'#3DDC84' }
+      ],
+      publico: [
+        { n:'01', t:'Produtores rurais', d:'Pequeno, médio e grande porte.' },
+        { n:'02', t:'Agrônomos e consultores', d:'Apoio à decisão técnica de campo.' },
+        { n:'03', t:'Cooperativas agrícolas', d:'Visão consolidada de várias áreas.' },
+        { n:'04', t:'Agricultura de precisão', d:'Empresas e serviços especializados.' },
+        { n:'05', t:'Gestores de fazendas', d:'Priorização de equipes e recursos.' },
+        { n:'06', t:'Grãos, horti e fruticultura', d:'Diferentes cadeias produtivas.' }
+      ],
+      produtoView: this.state.segment==='animal' ? this.buildAnimalProduto() : this.buildProduto()
+    };
+  }
+
+  buildProduto(){
+    const h = React.createElement;
+    const RESERVED = { key:1, id:1, onClick:1, ref:1, dangerouslySetInnerHTML:1, className:1, title:1 };
+    const C = (tag, attrs, ...kids) => {
+      attrs = attrs || {};
+      const props = {}, style = {};
+      for (const k in attrs) {
+        if (RESERVED[k] || k.indexOf('data-') === 0 || k.indexOf('aria-') === 0) props[k] = attrs[k];
+        else if (k === 'style') Object.assign(style, attrs[k]);
+        else style[k] = attrs[k];
+      }
+      props.style = style;
+      return h(tag, props, ...kids);
+    };
+    const mono = "JetBrains Mono";
+    const bric = "Bricolage Grotesque";
+
+    // ---- sidebar ----
+    const navItems = [
+      ['Visão geral', true],['Mapa de talhões', false],['Alertas', false],['Áreas de análise', false],['Sensores', false],['Relatórios', false]
+    ];
+    const sidebar = C('aside',{width:'232px',flex:'none',background:'#0a2b20',color:'#cfe0d5',display:'flex',flexDirection:'column',borderRight:'1px solid rgba(61,220,132,.14)'},
+      C('div',{padding:'20px 22px',display:'flex',alignItems:'center',gap:'10px',borderBottom:'1px solid rgba(61,220,132,.1)'},
+        C('div',{width:'30px',height:'30px',borderRadius:'9px',background:'linear-gradient(135deg,#3DDC84,#146B45)'}),
+        C('span',{fontFamily:bric,fontWeight:700,fontSize:'17px',color:'#F4F7F2'},'Agro Sentinel')),
+      C('div',{padding:'18px 14px',display:'flex',flexDirection:'column',gap:'4px',flex:1},
+        ...navItems.map(([t,act],i)=>C('div',{key:i,display:'flex',alignItems:'center',gap:'11px',padding:'11px 14px',borderRadius:'11px',fontSize:'14px',fontWeight: act?700:500,cursor:'pointer',color: act?'#0B3B2E':'#cfe0d5',background: act?'#3DDC84':'transparent'},
+          C('span',{width:'7px',height:'7px',borderRadius:'2px',background: act?'#0B3B2E':'#3DDC84',opacity: act?1:.6}), t))),
+      C('div',{padding:'16px 18px',borderTop:'1px solid rgba(61,220,132,.1)'},
+        C('div',{onClick:this.go('landing'),style:{cursor:'pointer',fontSize:'13px',color:'#9bb6a8',display:'flex',alignItems:'center',gap:'7px'}},'← Voltar ao site')));
+
+    // ---- topbar ----
+    const topbar = C('div',{height:'64px',flex:'none',background:'#fff',borderBottom:'1px solid #e4ece5',display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 26px'},
+      C('div',{display:'flex',alignItems:'center',gap:'16px'},
+        C('div',null,
+          C('div',{style:{fontSize:'11px',color:'#8a988f'}},'Fazenda Horizonte · Goiás'),
+          C('div',{style:{fontFamily:bric,fontWeight:700,fontSize:'18px',color:'#0B3B2E'}},'Visão geral da safra')),
+        C('span',{style:{fontFamily:mono,fontSize:'11px',background:'#EEF5EE',color:'#146B45',padding:'5px 10px',borderRadius:'8px'}},'SOJA 2026'),
+        C('button',{onClick:this.segTo('animal'),style:{fontFamily:'Hanken Grotesk',cursor:'pointer',display:'flex',alignItems:'center',gap:'7px',border:'1px solid #E9A23C',background:'#FBF1DF',color:'#9A6512',fontWeight:700,fontSize:'12.5px',padding:'7px 13px',borderRadius:'9px'}},
+          C('span',{key:'d',style:{width:'7px',height:'7px',borderRadius:'50%',background:'#E9A23C'}}),'Vida Animal →')),
+      C('div',{display:'flex',alignItems:'center',gap:'18px'},
+        C('span',{style:{display:'flex',alignItems:'center',gap:'8px',fontFamily:mono,fontSize:'12px',color:'#52615A'}},
+          C('span',{style:{width:'7px',height:'7px',borderRadius:'50%',background:'#3DDC84',animation:'blink 1.6s infinite'}}),
+          'Última varredura ', C('span',{id:'as-clock',style:{color:'#0B3B2E',fontWeight:600}},'--:--:--')),
+        C('div',{style:{width:'34px',height:'34px',borderRadius:'50%',background:'#0B3B2E',color:'#3DDC84',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:mono,fontSize:'12px',fontWeight:600}},'JM')));
+
+    // ---- KPI row ----
+    const kpis = [
+      ['Áreas monitoradas','12','talhões','#146B45','Monitoramento ativo','#146B45'],
+      ['Em atenção','03','talhões','#C68A12','Revisar hoje','#C68A12'],
+      ['Risco alto','01','talhão','#D94F4F','Inspeção prioritária','#D94F4F'],
+      ['Precipitação 7d','18','mm','#146B45','Abaixo da média','#C68A12']
+    ];
+    const kpiRow = C('div',{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'16px'},
+      ...kpis.map((k,i)=>C('div',{key:i,background:'#fff',border:'1px solid #e4ece5',borderRadius:'16px',padding:'18px 20px',boxShadow:'0 1px 2px rgba(11,59,46,.04)'},
+        C('div',{style:{fontSize:'12.5px',color:'#52615A',marginBottom:'8px'}},k[0]),
+        C('div',{style:{fontFamily:bric,fontWeight:700,fontSize:'34px',color:'#0B3B2E',lineHeight:1}},k[1],C('span',{style:{fontSize:'13px',color:'#8a988f',fontWeight:400}},' '+k[2])),
+        C('div',{style:{fontFamily:mono,fontSize:'10.5px',color:k[5],marginTop:'8px',display:'flex',alignItems:'center',gap:'6px'}},C('span',{style:{width:'6px',height:'6px',borderRadius:'50%',background:k[3]}}),k[4]))));
+
+    // ---- map panel ----
+    const legend = C('div',{display:'flex',gap:'18px',marginTop:'14px'},
+      ...[['#34A968','Saudável'],['#E6C15A','Atenção'],['#D9584F','Risco'],['#0B3B2E','Selecionado']].map(([c,t],i)=>
+        C('span',{key:i,style:{display:'flex',alignItems:'center',gap:'7px',fontSize:'12px',color:'#52615A'}},C('span',{style:{width:'10px',height:'10px',borderRadius:'3px',background:c}}),t)));
+
+    // ---- donut charts: climatic + biological factors ----
+    const buildDonut = (segs, size, stroke) => {
+      const r = (size - stroke) / 2, cx = size/2, cy = size/2, CC = 2*Math.PI*r;
+      let off = 0, parts = '';
+      segs.forEach(s => { const len = (s.v/100)*CC - 2; parts += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+s.c+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+Math.max(len,0)+' '+(CC-Math.max(len,0))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 '+cx+' '+cy+')"/>'; off += (s.v/100)*CC; });
+      return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#e9efe9" stroke-width="'+stroke+'"/>'+parts+'</svg>';
+    };
+    const donutCard = (title, sub, segs, centerV, centerL) => C('div',{background:'#F4F7F2',border:'1px solid #e9efe9',borderRadius:'14px',padding:'16px'},
+      C('div',{fontSize:'13.5px',fontWeight:700,color:'#0B3B2E'},title),
+      C('div',{fontSize:'11.5px',color:'#8a988f',marginBottom:'12px'},sub),
+      C('div',{display:'flex',alignItems:'center',gap:'16px'},
+        C('div',{position:'relative',flex:'none',width:'108px',height:'108px'},
+          h('div',{style:{position:'absolute',inset:0},dangerouslySetInnerHTML:{__html:buildDonut(segs,108,18)}}),
+          C('div',{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'},
+            C('div',{fontFamily:bric,fontWeight:700,fontSize:'24px',color:'#0B3B2E',lineHeight:1},centerV),
+            C('div',{fontSize:'10px',color:'#52615A',marginTop:'2px'},centerL))),
+        C('div',{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:'8px'},
+          ...segs.map((s,i)=>C('div',{key:i,display:'flex',alignItems:'center',gap:'8px'},
+            C('span',{key:'d',width:'9px',height:'9px',borderRadius:'3px',flex:'none',background:s.c}),
+            C('span',{key:'l',flex:1,fontSize:'11.5px',color:'#3a463f',lineHeight:1.25},s.l),
+            C('span',{key:'v',fontFamily:mono,fontSize:'11.5px',fontWeight:600,color:'#0B3B2E'},s.v+'%'))))));
+    const donutClima = donutCard('Fatores climáticos','Distribuição das áreas monitoradas',[
+      { l:'Favorável', v:58, c:'#2E9B5E' },
+      { l:'Baixa precipitação', v:22, c:'#E0A21A' },
+      { l:'Estresse hídrico', v:13, c:'#D9584F' },
+      { l:'Excesso de umidade', v:7, c:'#2A6FDB' }
+    ], '58%', 'Favorável');
+    const donutBio = donutCard('Fatores biológicos','Estado vegetativo das áreas',[
+      { l:'Vigor saudável', v:64, c:'#2E9B5E' },
+      { l:'Queda de vigor', v:18, c:'#E0A21A' },
+      { l:'Falha de desenvolvimento', v:11, c:'#D9584F' },
+      { l:'Risco fitossanitário', v:7, c:'#15231E' }
+    ], '64%', 'Saudável');
+    const climaBioGrid = C('div',{marginTop:'18px',paddingTop:'18px',borderTop:'1px solid #eef2ee'},
+      C('div',{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'14px',gap:'10px'},
+        C('div',{fontFamily:mono,fontSize:'10px',letterSpacing:'.12em',textTransform:'uppercase',color:'#8a988f'},'Composição de risco por fator'),
+        C('div',{fontSize:'11px',color:'#8a988f'},'% da área monitorada · 12 talhões')),
+      C('div',{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'14px'}, donutClima, donutBio));
+
+    const mapPanel = C('div',{background:'#fff',border:'1px solid #e4ece5',borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(11,59,46,.04)'},
+      C('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'16px'}},
+        C('div',null,C('div',{style:{fontFamily:bric,fontWeight:600,fontSize:'18px',color:'#0B3B2E'}},'Mapa de talhões'),C('div',{style:{fontSize:'12.5px',color:'#8a988f'}},'Setor sul · Sentinel-2 · NDVI')),
+        C('div',{style:{display:'flex',gap:'8px'}},
+          C('span',{style:{fontFamily:mono,fontSize:'11px',background:'#EEF5EE',color:'#146B45',padding:'6px 11px',borderRadius:'8px'}},'NDVI'),
+          C('span',{style:{fontFamily:mono,fontSize:'11px',background:'#F4F7F2',color:'#8a988f',padding:'6px 11px',borderRadius:'8px'}},'Vigor'),
+          C('span',{style:{fontFamily:mono,fontSize:'11px',background:'#F4F7F2',color:'#8a988f',padding:'6px 11px',borderRadius:'8px'}},'Umidade'))),
+      C('div',{style:{position:'relative',borderRadius:'14px',overflow:'hidden',border:'1px solid #e4ece5'}},
+        h('svg',{width:'100%',viewBox:'0 0 600 340',style:{display:'block'},dangerouslySetInnerHTML:{__html:
+          '<rect width="600" height="340" fill="#0d2e22"/>'+
+          '<polygon points="34,30 200,22 192,150 24,158" fill="#2E9B5E" stroke="#0d2e22" stroke-width="3"/>'+
+          '<polygon points="200,22 360,28 352,158 192,150" fill="#3DBE74" stroke="#0d2e22" stroke-width="3"/>'+
+          '<polygon points="360,28 575,40 568,170 352,158" fill="#E6C15A" stroke="#0d2e22" stroke-width="3"/>'+
+          '<polygon points="24,158 192,150 200,310 30,318" fill="#D9584F" stroke="#fff" stroke-width="3"/>'+
+          '<polygon points="192,150 352,158 360,304 200,310" fill="#34A968" stroke="#0d2e22" stroke-width="3"/>'+
+          '<polygon points="352,158 568,170 575,294 360,304" fill="#2B9159" stroke="#0d2e22" stroke-width="3"/>'+
+          '<g fill="#0b271d" font-family="JetBrains Mono" font-size="15" font-weight="600" opacity="0.7">'+
+          '<text x="100" y="98">01</text><text x="266" y="98">02</text><text x="452" y="106">03</text>'+
+          '<text x="98" y="240">04</text><text x="266" y="240">05</text><text x="452" y="244">06</text></g>'
+        }}),
+        C('div',{position:'absolute',top:0,bottom:0,width:'70px',background:'linear-gradient(90deg,transparent,rgba(61,220,132,.45),transparent)',filter:'blur(2px)',animation:'scanSweep 3.6s linear infinite'}),
+        C('div',{position:'absolute',left:'19%',top:'69%',width:'18px',height:'18px',margin:'-9px 0 0 -9px',borderRadius:'50%',background:'#fff',boxShadow:'0 0 0 3px rgba(217,79,79,.55)'}),
+        C('div',{position:'absolute',left:'19%',top:'69%',width:'18px',height:'18px',margin:'-9px 0 0 -9px',borderRadius:'50%',background:'rgba(217,79,79,.6)',animation:'pulseRing 2s ease-out infinite'})),
+      legend, climaBioGrid);
+
+    // ---- alert detail ----
+    const alertCard = C('div',{background:'#0B3B2E',color:'#F4F7F2',borderRadius:'18px',padding:'22px'},
+      C('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'14px'}},
+        C('span',{style:{display:'flex',alignItems:'center',gap:'8px',fontFamily:mono,fontSize:'10.5px',letterSpacing:'.12em',color:'#F5B942',textTransform:'uppercase'}},C('span',{style:{width:'8px',height:'8px',borderRadius:'50%',background:'#F5B942',animation:'blink 1.6s infinite'}}),'Alerta de atenção'),
+        C('span',{style:{fontSize:'11.5px',color:'#7fa593'}},'há 18 min')),
+      C('div',{style:{fontFamily:bric,fontWeight:700,fontSize:'24px'}},'Talhão 04'),
+      C('div',{style:{fontSize:'13px',color:'#bcd1c5',margin:'4px 0 16px'}},'Alteração relevante na evolução do talhão.'),
+      ...[['↓','Queda de vigor','Últimos 7 dias','#F5B942'],['☀','Baixa precipitação','Atenção climática','#F5B942'],['≡','Abaixo do padrão','vs. histórico','#3DDC84']].map((r,i)=>
+        C('div',{key:i,display:'flex',alignItems:'center',gap:'12px',background:'rgba(255,255,255,.05)',borderRadius:'11px',padding:'11px 13px',marginBottom:'8px'},
+          C('span',{style:{flex:'none',width:'28px',height:'28px',borderRadius:'8px',background:r[3],color:'#0B3B2E',fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center'}},r[0]),
+          C('div',null,C('div',{style:{fontWeight:700,fontSize:'13.5px'}},r[1]),C('div',{style:{fontSize:'11.5px',color:'#7fa593'}},r[2])))),
+      C('button',{style:{width:'100%',fontFamily:'Hanken Grotesk',cursor:'pointer',border:'none',background:'#3DDC84',color:'#0B3B2E',fontWeight:700,fontSize:'14.5px',padding:'13px',borderRadius:'12px',marginTop:'6px'}},'Abrir inspeção em campo →'));
+
+    // ---- timeline (EMIVE-inspired) ----
+    const eventos = [
+      ['09:42','Risco alto','Talhão 04 — Queda de vigor + baixa precipitação','#D94F4F'],
+      ['08:15','Atenção','Talhão 03 — Variação no padrão da vegetação','#F5B942'],
+      ['07:50','Varredura','Imagem Sentinel-2 processada','#2A6FDB'],
+      ['06:30','Saudável','Talhão 06 — Vigor dentro do esperado','#34A968'],
+      ['05:10','Sensor','Umidade de solo atualizada — Setor sul','#2A6FDB']
+    ];
+    const timeline = C('div',{background:'#fff',border:'1px solid #e4ece5',borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(11,59,46,.04)'},
+      C('div',{style:{fontFamily:bric,fontWeight:600,fontSize:'18px',color:'#0B3B2E',marginBottom:'4px'}},'Linha do tempo'),
+      C('div',{style:{fontSize:'12.5px',color:'#8a988f',marginBottom:'18px'}},'Sexta-feira · 27/06'),
+      C('div',{style:{position:'relative'}},
+        C('div',{style:{position:'absolute',left:'53px',top:'6px',bottom:'6px',width:'2px',background:'#e4ece5'}}),
+        ...eventos.map((e,i)=>C('div',{key:i,display:'flex',gap:'16px',alignItems:'flex-start',marginBottom: i===eventos.length-1?'0':'18px',position:'relative'},
+          C('span',{style:{flex:'none',width:'42px',fontFamily:mono,fontSize:'12px',color:'#52615A',paddingTop:'1px'}},e[0]),
+          C('span',{style:{flex:'none',width:'14px',height:'14px',borderRadius:'50%',background:'#fff',border:'3px solid '+e[3],marginTop:'1px',zIndex:1}}),
+          C('div',null,C('div',{style:{fontWeight:700,fontSize:'13.5px',color:e[3]}},e[1]),C('div',{style:{fontSize:'13px',color:'#52615A'}},e[2]))))));
+
+    // ---- bottom charts ----
+    const vigorCard = C('div',{background:'#fff',border:'1px solid #e4ece5',borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(11,59,46,.04)'},
+      C('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'14px'}},
+        C('div',{style:{fontFamily:bric,fontWeight:600,fontSize:'16px',color:'#0B3B2E'}},'Vigor vegetal — média'),
+        C('span',{style:{fontFamily:mono,fontSize:'12px',color:'#146B45',fontWeight:600}},'+12,4%')),
+      h('svg',{width:'100%',height:'120',viewBox:'0 0 520 120',preserveAspectRatio:'none',dangerouslySetInnerHTML:{__html:
+        '<defs><linearGradient id="vg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC84" stop-opacity="0.28"/><stop offset="1" stop-color="#3DDC84" stop-opacity="0"/></linearGradient></defs>'+
+        '<path d="M0,96 L40,92 L80,98 L120,84 L160,88 L200,72 L240,78 L280,58 L320,62 L360,46 L400,52 L440,34 L480,26 L520,14 L520,120 L0,120 Z" fill="url(#vg2)"/>'+
+        '<path d="M0,96 L40,92 L80,98 L120,84 L160,88 L200,72 L240,78 L280,58 L320,62 L360,46 L400,52 L440,34 L480,26 L520,14" fill="none" stroke="#146B45" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="640" style="animation:drawLine 2.6s ease forwards"/>'
+      }}));
+    const climaCard = C('div',{background:'#fff',border:'1px solid #e4ece5',borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(11,59,46,.04)'},
+      C('div',{style:{fontFamily:bric,fontWeight:600,fontSize:'16px',color:'#0B3B2E',marginBottom:'16px'}},'Precipitação — 7 dias'),
+      C('div',{style:{display:'flex',alignItems:'flex-end',gap:'10px',height:'104px'}},
+        ...[60,40,72,20,14,30,18].map((v,i)=>C('div',{key:i,flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',justifyContent:'flex-end',height:'100%'},
+          C('div',{style:{width:'100%',height:v+'%',background: v<25?'#F5B942':'#3DBE74',borderRadius:'6px 6px 0 0'}}),
+          C('span',{style:{fontFamily:mono,fontSize:'10px',color:'#8a988f'}},['S','T','Q','Q','S','S','D'][i])))));
+
+    // ---- prioritized inspection queue (core decision layer) ----
+    const fila = [
+      { rank:'1', talhao:'Talhão 04', meta:'Soja · 38 ha', sinais:[['Queda de vigor','#D94F4F'],['Baixa precipitação','#F5B942']], score:82, nivel:'Alto', cor:'#D94F4F', acao:'Inspeção em campo', eta:'Hoje', etaCor:'#D94F4F' },
+      { rank:'2', talhao:'Talhão 03', meta:'Soja · 45 ha', sinais:[['Variação na vegetação','#F5B942']], score:56, nivel:'Médio', cor:'#E0A21A', acao:'Revisar próxima imagem', eta:'48h', etaCor:'#C68A12' },
+      { rank:'3', talhao:'Talhão 07', meta:'Milho · 30 ha', sinais:[['Estresse hídrico leve','#F5B942']], score:41, nivel:'Médio', cor:'#E0A21A', acao:'Monitorar umidade do solo', eta:'5 dias', etaCor:'#52615A' },
+      { rank:'4', talhao:'Talhão 06', meta:'Soja · 41 ha', sinais:[['Vigor estável','#34A968']], score:12, nivel:'Baixo', cor:'#2E9B5E', acao:'Sem ação necessária', eta:'—', etaCor:'#8a988f' }
+    ];
+    const cols = '36px 1.25fr 1.5fr 158px 1fr 26px';
+    const filaHead = C('div',{display:'flex',alignItems:'flex-end',justifyContent:'space-between',gap:'16px',marginBottom:'16px',flexWrap:'wrap'},
+      C('div',null,
+        C('div',{fontFamily:bric,fontWeight:600,fontSize:'18px',color:'#0B3B2E'},'Fila de inspeção priorizada'),
+        C('div',{fontSize:'12.5px',color:'#8a988f',marginTop:'3px'},'Ordenada por nível de risco e impacto potencial na produtividade')),
+      C('div',{display:'flex',gap:'8px'},
+        ...[['1','alta','#D94F4F'],['2','média','#E0A21A'],['1','baixa','#2E9B5E']].map((p,i)=>
+          C('span',{key:i,display:'inline-flex',alignItems:'center',gap:'6px',fontSize:'11.5px',color:'#52615A',background:'#F4F7F2',border:'1px solid #e4ece5',borderRadius:'100px',padding:'5px 11px'},
+            C('span',{width:'7px',height:'7px',borderRadius:'50%',background:p[2]}), C('b',{key:'b',style:{color:'#0B3B2E'}},p[0]),' '+p[1]))));
+    const colHead = C('div',{display:'grid',gridTemplateColumns:cols,gap:'14px',padding:'0 4px 11px',borderBottom:'1px solid #e4ece5'},
+      ...['#','Área','Sinais detectados','Índice de risco','Ação recomendada',''].map((t,i)=>
+        C('div',{key:i,fontFamily:mono,fontSize:'10px',letterSpacing:'.1em',textTransform:'uppercase',color:'#8a988f'},t)));
+    const filaRows = fila.map((f,i)=>C('div',{key:i,display:'grid',gridTemplateColumns:cols,gap:'14px',alignItems:'center',padding:'15px 4px',borderBottom: i<fila.length-1?'1px solid #eef2ee':'none'},
+      C('div',{width:'30px',height:'30px',borderRadius:'9px',background:f.cor+'1f',color:f.cor,fontFamily:mono,fontWeight:600,fontSize:'13px',display:'flex',alignItems:'center',justifyContent:'center'},f.rank),
+      C('div',null, C('div',{fontWeight:700,fontSize:'14.5px',color:'#0B3B2E'},f.talhao), C('div',{fontSize:'12px',color:'#8a988f'},f.meta)),
+      C('div',{display:'flex',flexWrap:'wrap',gap:'6px'}, ...f.sinais.map((s,j)=>C('span',{key:j,display:'inline-flex',alignItems:'center',gap:'6px',fontSize:'12px',color:'#3a463f',background:'#F4F7F2',border:'1px solid #e4ece5',borderRadius:'8px',padding:'5px 9px'}, C('span',{key:'d',width:'6px',height:'6px',borderRadius:'50%',background:s[1]}), s[0]))),
+      C('div',null,
+        C('div',{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'6px'}, C('span',{fontSize:'12px',fontWeight:700,color:f.cor},f.nivel), C('span',{fontFamily:mono,fontSize:'11px',color:'#8a988f'},f.score)),
+        C('div',{height:'6px',borderRadius:'100px',background:'#eef2ee',overflow:'hidden'}, C('div',{height:'100%',width:f.score+'%',borderRadius:'100px',background:f.cor}))),
+      C('div',{display:'flex',flexDirection:'column',gap:'5px',alignItems:'flex-start'},
+        C('span',{fontSize:'13.5px',color:'#15231E',fontWeight:500},f.acao),
+        C('span',{display:'inline-flex',alignItems:'center',gap:'5px',fontFamily:mono,fontSize:'10px',fontWeight:600,letterSpacing:'.04em',color:f.etaCor,background:f.etaCor+'18',borderRadius:'6px',padding:'3px 7px'}, 'PRAZO · '+f.eta)),
+      C('div',{color:'#146B45',fontSize:'16px',textAlign:'right',cursor:'pointer'},'→')));
+    const queuePanel = C('div',{background:'#fff',border:'1px solid #e4ece5',borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(11,59,46,.04)'},
+      filaHead, colHead, ...filaRows,
+      C('div',{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',marginTop:'16px',paddingTop:'15px',borderTop:'1px solid #e4ece5',flexWrap:'wrap'},
+        C('span',{fontSize:'12.5px',color:'#8a988f'},'4 de 12 talhões exigem atenção · 154 ha priorizados para inspeção'),
+        C('button',{fontFamily:'Hanken Grotesk',cursor:'pointer',border:'none',background:'#146B45',color:'#fff',fontWeight:600,fontSize:'13.5px',padding:'10px 18px',borderRadius:'11px'},'Gerar plano de inspeção →')));
+
+    return C('div',{display:'flex',height:'100vh',minHeight:'760px',background:'#F4F7F2',fontFamily:'Hanken Grotesk',overflow:'hidden'},
+      sidebar,
+      C('div',{flex:1,display:'flex',flexDirection:'column',minWidth:0},
+        topbar,
+        C('div',{flex:1,overflowY:'auto',padding:'24px 26px'},
+          kpiRow,
+          C('div',{display:'grid',gridTemplateColumns:'1.55fr 1fr',gap:'16px',marginTop:'16px'},
+            mapPanel,
+            C('div',{display:'flex',flexDirection:'column',gap:'16px'}, alertCard, timeline)),
+          C('div',{marginTop:'16px'}, queuePanel),
+          C('div',{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'16px',marginTop:'16px'},
+            vigorCard, climaCard),
+          C('div',{height:'24px'}))));
+  }
+
+  buildAnimalProduto(){
+    const h = React.createElement;
+    const RESERVED = { key:1, id:1, onClick:1, ref:1, dangerouslySetInnerHTML:1, className:1, title:1 };
+    const C = (tag, attrs, ...kids) => { attrs = attrs || {}; const props={}, style={}; for(const k in attrs){ if(RESERVED[k]||k.indexOf('data-')===0||k.indexOf('aria-')===0) props[k]=attrs[k]; else if(k==='style') Object.assign(style,attrs[k]); else style[k]=attrs[k]; } props.style=style; return h(tag, props, ...kids); };
+    const mono='JetBrains Mono', bric='Bricolage Grotesque';
+    const AC='#E9A23C', ACD='#9A6512', DEEP='#22301B', LINE='#e7e2d4', LIGHT='#F6F4EC';
+
+    const navItems=[['Visão geral',true],['Rebanho',false],['Sanidade',false],['Pastagens & lotes',false],['Sensores',false],['Relatórios',false]];
+    const sidebar=C('aside',{width:'232px',flex:'none',background:'#1a2614',color:'#e4ddca',display:'flex',flexDirection:'column',borderRight:'1px solid rgba(233,162,60,.16)'},
+      C('div',{padding:'20px 22px',display:'flex',alignItems:'center',gap:'10px',borderBottom:'1px solid rgba(233,162,60,.12)'},
+        C('div',{width:'30px',height:'30px',borderRadius:'9px',background:'linear-gradient(135deg,#E9A23C,#B9791F)'}),
+        C('div',null, C('div',{fontFamily:bric,fontWeight:700,fontSize:'17px',color:'#F6F4EC',lineHeight:1},'Agro Sentinel'), C('div',{fontFamily:mono,fontSize:'9px',letterSpacing:'.12em',color:AC,marginTop:'2px'},'VIDA ANIMAL'))),
+      C('div',{padding:'18px 14px',display:'flex',flexDirection:'column',gap:'4px',flex:1},
+        ...navItems.map(([t,act],i)=>C('div',{key:i,display:'flex',alignItems:'center',gap:'11px',padding:'11px 14px',borderRadius:'11px',fontSize:'14px',fontWeight:act?700:500,cursor:'pointer',color:act?'#22301B':'#e4ddca',background:act?AC:'transparent'},
+          C('span',{key:'d',width:'7px',height:'7px',borderRadius:'2px',background:act?'#22301B':AC,opacity:act?1:.6}), t))),
+      C('div',{padding:'16px 18px',borderTop:'1px solid rgba(233,162,60,.12)'},
+        C('div',{onClick:this.goSeg('landing','animal'),style:{cursor:'pointer',fontSize:'13px',color:'#b3a886',display:'flex',alignItems:'center',gap:'7px'}},'← Voltar ao site')));
+
+    const topbar=C('div',{height:'64px',flex:'none',background:'#fff',borderBottom:'1px solid '+LINE,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 26px'},
+      C('div',{display:'flex',alignItems:'center',gap:'14px'},
+        C('div',null, C('div',{fontSize:'11px',color:'#9a937f'},'Fazenda Horizonte · Goiás'), C('div',{fontFamily:bric,fontWeight:700,fontSize:'18px',color:'#22301B'},'Visão geral do rebanho')),
+        C('span',{fontFamily:mono,fontSize:'11px',background:'#FBF1DF',color:ACD,padding:'5px 10px',borderRadius:'8px'},'REBANHO 2026'),
+        C('button',{onClick:this.segTo('lavoura'),style:{fontFamily:'Hanken Grotesk',cursor:'pointer',display:'flex',alignItems:'center',gap:'7px',border:'1px solid #cfe0d5',background:'#EEF5EE',color:'#146B45',fontWeight:700,fontSize:'12.5px',padding:'7px 13px',borderRadius:'9px'}}, C('span',{key:'d',width:'7px',height:'7px',borderRadius:'50%',background:'#3DDC84'}),'Lavoura →')),
+      C('div',{display:'flex',alignItems:'center',gap:'18px'},
+        C('span',{display:'flex',alignItems:'center',gap:'8px',fontFamily:mono,fontSize:'12px',color:'#6b6553'},
+          C('span',{key:'d',width:'7px',height:'7px',borderRadius:'50%',background:AC,animation:'blink 1.6s infinite'}),
+          'Última leitura ', C('span',{key:'c',id:'as-clock',style:{color:'#22301B',fontWeight:600}},'--:--:--')),
+        C('div',{width:'34px',height:'34px',borderRadius:'50%',background:'#22301B',color:AC,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:mono,fontSize:'12px',fontWeight:600},'JM')));
+
+    const kpis=[['Animais monitorados','1.248','cabeças',AC,'Rebanho ativo','#2E9B5E'],['Lotes em atenção','04','lotes','#E0A21A','Revisar hoje','#C68A12'],['Risco sanitário alto','02','lotes','#D94F4F','Avaliação prioritária','#D94F4F'],['Conforto térmico','78','%',AC,'Atenção ao calor','#C68A12']];
+    const kpiRow=C('div',{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'16px'},
+      ...kpis.map((k,i)=>C('div',{key:i,'data-reveal':true,background:'#fff',border:'1px solid '+LINE,borderRadius:'16px',padding:'18px 20px',boxShadow:'0 1px 2px rgba(34,48,27,.04)'},
+        C('div',{fontSize:'12.5px',color:'#6b6553',marginBottom:'8px'},k[0]),
+        C('div',{fontFamily:bric,fontWeight:700,fontSize:'34px',color:'#22301B',lineHeight:1},k[1],C('span',{key:'u',fontSize:'13px',color:'#9a937f',fontWeight:400},' '+k[2])),
+        C('div',{fontFamily:mono,fontSize:'10.5px',color:k[5],marginTop:'8px',display:'flex',alignItems:'center',gap:'6px'},C('span',{key:'d',width:'6px',height:'6px',borderRadius:'50%',background:k[3]}),k[4]))));
+
+    // species panel + donuts
+    const especies=[['Bovinos','820','cabeças · 8 lotes',94,'#8A5A2B'],['Caprinos','240','cabeças · 4 lotes',90,'#C08A2E'],['Suínos','110','cabeças · 2 lotes',86,'#B06A4A'],['Aves','4.500','aves · 6 galpões',96,'#C9A23A']];
+    const buildDonut=(segs,size,stroke)=>{const r=(size-stroke)/2,cx=size/2,cy=size/2,CC=2*Math.PI*r;let off=0,parts='';segs.forEach(s=>{const len=(s.v/100)*CC-2;parts+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+s.c+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+Math.max(len,0)+' '+(CC-Math.max(len,0))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';off+=(s.v/100)*CC;});return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#ece6d6" stroke-width="'+stroke+'"/>'+parts+'</svg>';};
+    const donutCard=(title,sub,segs,cv,cl)=>C('div',{background:LIGHT,border:'1px solid #ece6d6',borderRadius:'14px',padding:'16px'},
+      C('div',{fontSize:'13.5px',fontWeight:700,color:'#22301B'},title), C('div',{fontSize:'11.5px',color:'#9a937f',marginBottom:'12px'},sub),
+      C('div',{display:'flex',alignItems:'center',gap:'16px'},
+        C('div',{position:'relative',flex:'none',width:'108px',height:'108px'},
+          h('div',{style:{position:'absolute',inset:0},dangerouslySetInnerHTML:{__html:buildDonut(segs,108,18)}}),
+          C('div',{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'},
+            C('div',{fontFamily:bric,fontWeight:700,fontSize:'24px',color:'#22301B',lineHeight:1},cv), C('div',{fontSize:'10px',color:'#6b6553',marginTop:'2px'},cl))),
+        C('div',{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:'8px'},
+          ...segs.map((s,i)=>C('div',{key:i,display:'flex',alignItems:'center',gap:'8px'},
+            C('span',{key:'d',width:'9px',height:'9px',borderRadius:'3px',flex:'none',background:s.c}), C('span',{key:'l',flex:1,fontSize:'11.5px',color:'#4a4736',lineHeight:1.25},s.l), C('span',{key:'v',fontFamily:mono,fontSize:'11.5px',fontWeight:600,color:'#22301B'},s.v+'%'))))));
+    const speciesPanel=C('div',{'data-reveal':true,background:'#fff',border:'1px solid '+LINE,borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(34,48,27,.04)'},
+      C('div',{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'18px'},
+        C('div',null, C('div',{fontFamily:bric,fontWeight:600,fontSize:'18px',color:'#22301B'},'Rebanho por categoria'), C('div',{fontSize:'12.5px',color:'#9a937f'},'1.248 mamíferos + 4.500 aves · brincos e sensores ativos')),
+        C('span',{fontFamily:mono,fontSize:'11px',background:'#FBF1DF',color:ACD,padding:'6px 11px',borderRadius:'8px'},'20 lotes')),
+      C('div',{display:'flex',flexDirection:'column'},
+        ...especies.map((e,i)=>C('div',{key:i,display:'grid',gridTemplateColumns:'120px 1fr 150px',gap:'16px',alignItems:'center',padding:'14px 0',borderBottom:i<especies.length-1?'1px solid #f0ebdd':'none'},
+          C('div',{display:'flex',alignItems:'center',gap:'10px'}, C('span',{key:'d',width:'10px',height:'10px',borderRadius:'3px',background:e[4]}), C('span',{key:'t',fontWeight:700,fontSize:'14.5px',color:'#22301B'},e[0])),
+          C('div',null, C('div',{fontFamily:bric,fontWeight:700,fontSize:'20px',color:'#22301B',lineHeight:1},e[1],C('span',{key:'u',fontSize:'12px',color:'#9a937f',fontWeight:400},' '+e[2]))),
+          C('div',null, C('div',{display:'flex',justifyContent:'space-between',marginBottom:'5px'}, C('span',{key:'a',fontSize:'11px',color:'#6b6553'},'Saudável'), C('span',{key:'b',fontFamily:mono,fontSize:'11px',fontWeight:600,color:e[3]<90?'#C68A12':'#2E9B5E'},e[3]+'%')), C('div',{height:'6px',borderRadius:'100px',background:'#f0ebdd',overflow:'hidden'}, C('div',{height:'100%',width:e[3]+'%',borderRadius:'100px',background:e[3]<90?'#E0A21A':'#2E9B5E'})))))),
+      C('div',{marginTop:'18px',paddingTop:'18px',borderTop:'1px solid #f0ebdd'},
+        C('div',{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'14px'}, C('div',{fontFamily:mono,fontSize:'10px',letterSpacing:'.12em',textTransform:'uppercase',color:'#9a937f'},'Composição de risco por fator'), C('div',{fontSize:'11px',color:'#9a937f'},'% do rebanho monitorado')),
+        C('div',{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'14px'},
+          donutCard('Fatores biológicos','Sanidade do rebanho',[{l:'Saudável',v:91,c:'#2E9B5E'},{l:'Em observação',v:6,c:'#E0A21A'},{l:'Em tratamento',v:3,c:'#D94F4F'}],'91%','Saudável'),
+          donutCard('Fatores climáticos','Conforto térmico e ambiental',[{l:'Conforto',v:78,c:'#2E9B5E'},{l:'Atenção (calor)',v:16,c:'#E0A21A'},{l:'Estresse térmico',v:6,c:'#D94F4F'}],'78%','Conforto'))));
+
+    const alertCard=C('div',{'data-reveal':true,background:'#22301B',color:'#F6F4EC',borderRadius:'18px',padding:'22px'},
+      C('div',{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'14px'}, C('span',{display:'flex',alignItems:'center',gap:'8px',fontFamily:mono,fontSize:'10.5px',letterSpacing:'.12em',color:AC,textTransform:'uppercase'},C('span',{key:'d',width:'8px',height:'8px',borderRadius:'50%',background:AC,animation:'blink 1.6s infinite'}),'Alerta de atenção'), C('span',{fontSize:'11.5px',color:'#a8a07f'},'há 12 min')),
+      C('div',{fontFamily:bric,fontWeight:700,fontSize:'24px'},'Lote 12 · Bovinos'),
+      C('div',{fontSize:'13px',color:'#cfc8af',margin:'4px 0 16px'},'Alteração relevante identificada na evolução do lote.'),
+      ...[['↓','Queda no consumo de ração','Últimas 24h','#E9A23C'],['°','Temperatura corporal elevada','Sensor de brinco','#E9A23C'],['~','Redução de movimentação','vs. padrão do lote','#3DDC84']].map((r,i)=>
+        C('div',{key:i,display:'flex',alignItems:'center',gap:'12px',background:'rgba(255,255,255,.05)',borderRadius:'11px',padding:'11px 13px',marginBottom:'8px'},
+          C('span',{key:'i',flex:'none',width:'28px',height:'28px',borderRadius:'8px',background:r[3],color:'#22301B',fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center'},r[0]),
+          C('div',{key:'x'}, C('div',{fontWeight:700,fontSize:'13.5px'},r[1]), C('div',{fontSize:'11.5px',color:'#a8a07f'},r[2])))),
+      C('button',{width:'100%',fontFamily:'Hanken Grotesk',cursor:'pointer',border:'none',background:AC,color:'#22301B',fontWeight:700,fontSize:'14.5px',padding:'13px',borderRadius:'12px',marginTop:'6px'},'Abrir avaliação veterinária →'));
+
+    const eventos=[['09:48','Risco alto','Lote 12 · Bovinos — queda de consumo + temperatura','#D94F4F'],['08:30','Atenção','Lote 07 · Suínos — variação de comportamento','#E0A21A'],['07:55','Pesagem','Balança integrada · 42 animais','#2A6FDB'],['06:40','Saudável','Lote 03 · Caprinos — parâmetros normais','#34A968'],['05:20','Movimentação','Lote 09 · Aves — entrada no galpão B','#2A6FDB']];
+    const timeline=C('div',{'data-reveal':true,background:'#fff',border:'1px solid '+LINE,borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(34,48,27,.04)'},
+      C('div',{fontFamily:bric,fontWeight:600,fontSize:'18px',color:'#22301B',marginBottom:'4px'},'Linha do tempo'), C('div',{fontSize:'12.5px',color:'#9a937f',marginBottom:'18px'},'Sexta-feira · 27/06'),
+      C('div',{position:'relative'}, C('div',{position:'absolute',left:'53px',top:'6px',bottom:'6px',width:'2px',background:'#f0ebdd'}),
+        ...eventos.map((e,i)=>C('div',{key:i,display:'flex',gap:'16px',alignItems:'flex-start',marginBottom:i===eventos.length-1?'0':'18px',position:'relative'},
+          C('span',{key:'t',flex:'none',width:'42px',fontFamily:mono,fontSize:'12px',color:'#6b6553',paddingTop:'1px'},e[0]),
+          C('span',{key:'d',flex:'none',width:'14px',height:'14px',borderRadius:'50%',background:'#fff',border:'3px solid '+e[3],marginTop:'1px',zIndex:1}),
+          C('div',{key:'x'}, C('div',{fontWeight:700,fontSize:'13.5px',color:e[3]},e[1]), C('div',{fontSize:'13px',color:'#6b6553'},e[2]))))));
+
+    const fila=[
+      {rank:'1',lote:'Lote 12 · Bovinos',meta:'64 animais',sinais:[['Queda de consumo','#D94F4F'],['Temperatura elevada','#E0A21A']],score:80,nivel:'Alto',cor:'#D94F4F',acao:'Avaliação veterinária',eta:'Hoje',etaCor:'#D94F4F'},
+      {rank:'2',lote:'Lote 07 · Suínos',meta:'38 animais',sinais:[['Variação de comportamento','#E0A21A']],score:54,nivel:'Médio',cor:'#E0A21A',acao:'Revisar manejo do lote',eta:'48h',etaCor:'#C68A12'},
+      {rank:'3',lote:'Lote 09 · Aves',meta:'1.200 aves',sinais:[['Conforto térmico no galpão','#E0A21A']],score:40,nivel:'Médio',cor:'#E0A21A',acao:'Ajustar ventilação',eta:'3 dias',etaCor:'#6b6553'},
+      {rank:'4',lote:'Lote 03 · Caprinos',meta:'60 animais',sinais:[['Parâmetros normais','#34A968']],score:12,nivel:'Baixo',cor:'#2E9B5E',acao:'Sem ação necessária',eta:'—',etaCor:'#9a937f'}
+    ];
+    const qcols='36px 1.3fr 1.5fr 158px 1fr 26px';
+    const queuePanel=C('div',{'data-reveal':true,background:'#fff',border:'1px solid '+LINE,borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(34,48,27,.04)'},
+      C('div',{display:'flex',alignItems:'flex-end',justifyContent:'space-between',gap:'16px',marginBottom:'16px',flexWrap:'wrap'},
+        C('div',null, C('div',{fontFamily:bric,fontWeight:600,fontSize:'18px',color:'#22301B'},'Fila de manejo priorizada'), C('div',{fontSize:'12.5px',color:'#9a937f',marginTop:'3px'},'Ordenada por risco sanitário e impacto potencial no rebanho')),
+        C('div',{display:'flex',gap:'8px'}, ...[['1','alto','#D94F4F'],['2','médio','#E0A21A'],['1','baixo','#2E9B5E']].map((p,i)=>C('span',{key:i,display:'inline-flex',alignItems:'center',gap:'6px',fontSize:'11.5px',color:'#6b6553',background:LIGHT,border:'1px solid #ece6d6',borderRadius:'100px',padding:'5px 11px'},C('span',{key:'d',width:'7px',height:'7px',borderRadius:'50%',background:p[2]}),C('b',{key:'b',style:{color:'#22301B'}},p[0]),' '+p[1])))),
+      C('div',{display:'grid',gridTemplateColumns:qcols,gap:'14px',padding:'0 4px 11px',borderBottom:'1px solid '+LINE}, ...['#','Lote','Sinais detectados','Índice de risco','Ação recomendada',''].map((t,i)=>C('div',{key:i,fontFamily:mono,fontSize:'10px',letterSpacing:'.1em',textTransform:'uppercase',color:'#9a937f'},t))),
+      ...fila.map((f,i)=>C('div',{key:i,display:'grid',gridTemplateColumns:qcols,gap:'14px',alignItems:'center',padding:'15px 4px',borderBottom:i<fila.length-1?'1px solid #f0ebdd':'none'},
+        C('div',{width:'30px',height:'30px',borderRadius:'9px',background:f.cor+'1f',color:f.cor,fontFamily:mono,fontWeight:600,fontSize:'13px',display:'flex',alignItems:'center',justifyContent:'center'},f.rank),
+        C('div',null, C('div',{fontWeight:700,fontSize:'14px',color:'#22301B'},f.lote), C('div',{fontSize:'12px',color:'#9a937f'},f.meta)),
+        C('div',{display:'flex',flexWrap:'wrap',gap:'6px'}, ...f.sinais.map((s,j)=>C('span',{key:j,display:'inline-flex',alignItems:'center',gap:'6px',fontSize:'12px',color:'#4a4736',background:LIGHT,border:'1px solid #ece6d6',borderRadius:'8px',padding:'5px 9px'},C('span',{key:'d',width:'6px',height:'6px',borderRadius:'50%',background:s[1]}),s[0]))),
+        C('div',null, C('div',{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'6px'}, C('span',{key:'a',fontSize:'12px',fontWeight:700,color:f.cor},f.nivel), C('span',{key:'b',fontFamily:mono,fontSize:'11px',color:'#9a937f'},f.score)), C('div',{height:'6px',borderRadius:'100px',background:'#f0ebdd',overflow:'hidden'}, C('div',{height:'100%',width:f.score+'%',borderRadius:'100px',background:f.cor}))),
+        C('div',{display:'flex',flexDirection:'column',gap:'5px',alignItems:'flex-start'}, C('span',{fontSize:'13.5px',color:'#23291C',fontWeight:500},f.acao), C('span',{display:'inline-flex',alignItems:'center',gap:'5px',fontFamily:mono,fontSize:'10px',fontWeight:600,color:f.etaCor,background:f.etaCor+'18',borderRadius:'6px',padding:'3px 7px'},'PRAZO · '+f.eta)),
+        C('div',{color:ACD,fontSize:'16px',textAlign:'right',cursor:'pointer'},'→'))),
+      C('div',{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',marginTop:'16px',paddingTop:'15px',borderTop:'1px solid '+LINE,flexWrap:'wrap'}, C('span',{fontSize:'12.5px',color:'#9a937f'},'4 lotes exigem atenção · 1.362 animais sob monitoramento prioritário'), C('button',{fontFamily:'Hanken Grotesk',cursor:'pointer',border:'none',background:'#B9791F',color:'#fff',fontWeight:600,fontSize:'13.5px',padding:'10px 18px',borderRadius:'11px'},'Gerar plano de manejo →')));
+
+    const racaoCard=C('div',{'data-reveal':true,background:'#fff',border:'1px solid '+LINE,borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(34,48,27,.04)'},
+      C('div',{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'14px'}, C('div',{fontFamily:bric,fontWeight:600,fontSize:'16px',color:'#22301B'},'Consumo de ração — média'), C('span',{fontFamily:mono,fontSize:'12px',color:'#C68A12',fontWeight:600},'-6,2%')),
+      h('svg',{width:'100%',height:'120',viewBox:'0 0 520 120',preserveAspectRatio:'none',dangerouslySetInnerHTML:{__html:'<defs><linearGradient id="rc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A23C" stop-opacity="0.28"/><stop offset="1" stop-color="#E9A23C" stop-opacity="0"/></linearGradient></defs><path d="M0,30 L40,28 L80,34 L120,32 L160,42 L200,40 L240,52 L280,58 L320,54 L360,68 L400,74 L440,86 L480,92 L520,104 L520,120 L0,120 Z" fill="url(#rc)"/><path d="M0,30 L40,28 L80,34 L120,32 L160,42 L200,40 L240,52 L280,58 L320,54 L360,68 L400,74 L440,86 L480,92 L520,104" fill="none" stroke="#B9791F" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="640" style="animation:drawLine 2.6s ease forwards"/>'}}));
+    const tempCard=C('div',{'data-reveal':true,background:'#fff',border:'1px solid '+LINE,borderRadius:'18px',padding:'22px',boxShadow:'0 1px 2px rgba(34,48,27,.04)'},
+      C('div',{fontFamily:bric,fontWeight:600,fontSize:'16px',color:'#22301B',marginBottom:'16px'},'Conforto térmico — 7 dias'),
+      C('div',{display:'flex',alignItems:'flex-end',gap:'10px',height:'104px'}, ...[40,52,48,66,80,72,58].map((v,i)=>C('div',{key:i,flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',justifyContent:'flex-end',height:'100%'}, C('div',{key:'b',width:'100%',height:v+'%',background:v>70?'#E0A21A':'#2E9B5E',borderRadius:'6px 6px 0 0'}), C('span',{key:'l',fontFamily:mono,fontSize:'10px',color:'#9a937f'},['S','T','Q','Q','S','S','D'][i])))));
+
+    return C('div',{display:'flex',height:'100vh',minHeight:'760px',background:LIGHT,fontFamily:'Hanken Grotesk',overflow:'hidden'},
+      sidebar,
+      C('div',{flex:1,display:'flex',flexDirection:'column',minWidth:0},
+        topbar,
+        C('div',{flex:1,overflowY:'auto',padding:'24px 26px'},
+          kpiRow,
+          C('div',{display:'grid',gridTemplateColumns:'1.55fr 1fr',gap:'16px',marginTop:'16px'}, speciesPanel, C('div',{display:'flex',flexDirection:'column',gap:'16px'}, alertCard, timeline)),
+          C('div',{marginTop:'16px'}, queuePanel),
+          C('div',{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'16px',marginTop:'16px'}, racaoCard, tempCard),
+          C('div',{height:'24px'}))));
+  }
+
+  buildAnimalLanding(){
+    const h = React.createElement;
+    const RESERVED = { key:1, id:1, onClick:1, ref:1, dangerouslySetInnerHTML:1, className:1, title:1 };
+    const C = (tag, attrs, ...kids) => { attrs = attrs || {}; const props={}, style={}; for(const k in attrs){ if(RESERVED[k]||k.indexOf('data-')===0||k.indexOf('aria-')===0) props[k]=attrs[k]; else if(k==='style') Object.assign(style,attrs[k]); else style[k]=attrs[k]; } props.style=style; return h(tag, props, ...kids); };
+    const mono='JetBrains Mono', bric='Bricolage Grotesque';
+    const AC='#E9A23C', ACD='#9A6512', DEEP='#22301B';
+    const cont=(extra)=>Object.assign({maxWidth:'1240px',margin:'0 auto',padding:'0 32px'},extra||{});
+
+    const header=C('header',{position:'sticky',top:0,zIndex:50,background:'rgba(26,38,20,.74)',backdropFilter:'blur(14px)',borderBottom:'1px solid rgba(233,162,60,.16)'},
+      C('div',{maxWidth:'1240px',margin:'0 auto',padding:'0 32px',height:'72px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'24px'},
+        C('div',{onClick:this.goSeg('landing','animal'),style:{display:'flex',alignItems:'center',gap:'11px',cursor:'pointer'}},
+          C('div',{width:'34px',height:'34px',borderRadius:'10px',background:'linear-gradient(135deg,#E9A23C,#B9791F)',display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 4px 14px rgba(233,162,60,.35)'},
+            h('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',dangerouslySetInnerHTML:{__html:'<circle cx="12" cy="12" r="3.4" fill="#22301B"/><circle cx="12" cy="12" r="8.4" stroke="#22301B" stroke-width="1.6" stroke-dasharray="3 4"/>'}})),
+          C('div',null, C('span',{fontFamily:bric,fontWeight:700,fontSize:'19px',color:'#F6F4EC',letterSpacing:'-.02em',lineHeight:1},'Agro Sentinel'), C('div',{fontFamily:mono,fontSize:'9px',letterSpacing:'.14em',color:AC,marginTop:'1px'},'VIDA ANIMAL'))),
+        C('nav',{display:'flex',alignItems:'center',gap:'30px'},
+          ...['Desafio','Como funciona','Sinais'].map((t,i)=>C('a',{key:i,href:'#a-'+i,style:{color:'#d9d0b6',textDecoration:'none',fontSize:'14.5px',fontWeight:500}},t)),
+          C('span',{onClick:this.go('produto'),style:{color:AC,cursor:'pointer',fontSize:'14.5px',fontWeight:600}},'A plataforma')),
+        C('div',{display:'flex',alignItems:'center',gap:'16px'},
+          C('div',{display:'flex',alignItems:'center',background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.14)',borderRadius:'100px',padding:'3px'},
+            C('span',{onClick:this.segTo('lavoura'),style:{padding:'7px 15px',borderRadius:'100px',fontSize:'13px',fontWeight:600,color:'#d9d0b6',cursor:'pointer'}},'Lavoura'),
+            C('span',{padding:'7px 15px',borderRadius:'100px',fontSize:'13px',fontWeight:600,background:AC,color:'#22301B'},'Vida Animal')),
+          C('button',{onClick:this.go('produto'),style:{fontFamily:'Hanken Grotesk',border:'none',cursor:'pointer',background:AC,color:'#22301B',fontWeight:700,fontSize:'14.5px',padding:'11px 20px',borderRadius:'11px',boxShadow:'0 6px 18px rgba(233,162,60,.3)'}},'Solicitar demonstração'))));
+
+    const heroMock=C('div',{position:'relative'},
+      C('div',{background:'rgba(16,24,10,.66)',border:'1px solid rgba(233,162,60,.2)',borderRadius:'24px',padding:'14px',boxShadow:'0 40px 80px -30px rgba(0,0,0,.6)',backdropFilter:'blur(8px)'},
+        C('div',{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'6px 10px 12px'},
+          C('div',{display:'flex',alignItems:'center',gap:'8px'}, C('div',{width:'20px',height:'20px',borderRadius:'6px',background:'linear-gradient(135deg,#E9A23C,#B9791F)'}), C('span',{fontSize:'13px',fontWeight:600,color:'#f3ead3'},'Rebanho · Fazenda Horizonte')),
+          C('span',{display:'flex',alignItems:'center',gap:'6px',fontFamily:mono,fontSize:'10.5px',color:'#f0c98a'}, C('span',{key:'d',width:'6px',height:'6px',borderRadius:'50%',background:AC,animation:'blink 1.6s infinite'}),'AO VIVO')),
+        C('div',{background:'#16210d',border:'1px solid rgba(233,162,60,.12)',borderRadius:'16px',padding:'16px'},
+          C('div',{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'14px'}, C('div',null, C('div',{fontSize:'11px',color:'#a89a72'},'Total monitorado'), C('div',{fontFamily:bric,fontWeight:700,fontSize:'24px',color:'#F6F4EC',lineHeight:1.1},'1.248 ',C('span',{key:'u',fontSize:'12px',color:'#a89a72',fontWeight:400},'cabeças + 4.500 aves'))), C('span',{fontFamily:mono,fontSize:'10px',background:'rgba(233,162,60,.16)',color:'#f0c98a',padding:'5px 10px',borderRadius:'8px'},'REBANHO 2026')),
+          C('div',{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'9px',marginBottom:'12px'},
+            ...[['Bovinos','820','#8A5A2B'],['Caprinos','240','#C08A2E'],['Suínos','110','#B06A4A'],['Aves','4.500','#C9A23A']].map((e,i)=>C('div',{key:i,display:'flex',alignItems:'center',justifyContent:'space-between',background:'#11190a',border:'1px solid rgba(255,255,255,.05)',borderRadius:'10px',padding:'10px 12px'}, C('span',{key:'a',display:'flex',alignItems:'center',gap:'8px',fontSize:'11.5px',color:'#cfc6a6'}, C('span',{key:'d',width:'8px',height:'8px',borderRadius:'2px',background:e[2]}), e[0]), C('span',{key:'b',fontFamily:bric,fontWeight:700,fontSize:'15px',color:'#fff'},e[1])))),
+          C('div',{display:'flex',gap:'9px'},
+            C('div',{flex:1,background:'#11190a',border:'1px solid rgba(255,255,255,.05)',borderRadius:'11px',padding:'11px'}, C('div',{fontSize:'9.5px',color:'#a89a72',marginBottom:'4px'},'Sanidade do rebanho'), C('div',{fontFamily:bric,fontWeight:700,fontSize:'20px',color:'#3DDC84'},'91% ',C('span',{key:'u',fontSize:'10px',color:'#a89a72',fontWeight:400},'saudável'))),
+            C('div',{flex:1,background:'rgba(233,162,60,.1)',border:'1px solid rgba(233,162,60,.28)',borderRadius:'11px',padding:'11px',display:'flex',flexDirection:'column',justifyContent:'center'}, C('div',{display:'flex',alignItems:'center',gap:'6px',marginBottom:'4px'}, C('span',{key:'i',width:'16px',height:'16px',borderRadius:'5px',background:AC,color:'#3a2a06',fontWeight:800,fontSize:'11px',display:'flex',alignItems:'center',justifyContent:'center'},'!'), C('span',{key:'t',fontSize:'11px',fontWeight:600,color:'#f0c98a'},'Alerta')), C('div',{fontSize:'11px',color:'#cfc6a6',lineHeight:1.35},'Lote 12 precisa de avaliação'))))));
+
+    const ticker=['Sensores de cocho','Brincos eletrônicos','Balança integrada','Dados climáticos','Comportamento','Sanidade do lote','Análise por IA','Histórico do animal'];
+    const tickerEls=ticker.map((t,i)=>C('span',{key:i,display:'flex',alignItems:'center',gap:'9px',fontFamily:mono,fontSize:'12px',color:'#b3a880',whiteSpace:'nowrap',textTransform:'uppercase',letterSpacing:'.08em'},C('span',{key:'d',width:'7px',height:'7px',borderRadius:'50%',background:AC}),t));
+
+    const hero=C('section',{position:'relative',background:'radial-gradient(120% 90% at 80% -10%,#2c3d1f 0%,#22301B 45%,#161f0d 100%)',color:'#F6F4EC',overflow:'hidden'},
+      C('div',{position:'absolute',inset:0,opacity:.4,backgroundImage:'linear-gradient(rgba(233,162,60,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(233,162,60,.06) 1px,transparent 1px)',backgroundSize:'40px 40px',animation:'gridShift 9s linear infinite',pointerEvents:'none'}),
+      C('div',{position:'relative',maxWidth:'1240px',margin:'0 auto',padding:'74px 32px 60px',display:'grid',gridTemplateColumns:'1.02fr .98fr',gap:'54px',alignItems:'center'},
+        C('div',null,
+          C('div',{display:'inline-flex',alignItems:'center',gap:'9px',padding:'7px 14px',border:'1px solid rgba(233,162,60,.32)',borderRadius:'100px',background:'rgba(233,162,60,.08)',marginBottom:'26px'}, C('span',{key:'d',width:'8px',height:'8px',borderRadius:'50%',background:AC,animation:'blink 1.8s ease-in-out infinite'}), C('span',{key:'t',fontFamily:mono,fontSize:'11.5px',letterSpacing:'.16em',color:'#f0c98a',textTransform:'uppercase'},'Monitoramento de rebanho em tempo real')),
+          C('h1',{fontFamily:bric,fontWeight:700,fontSize:'62px',lineHeight:.98,letterSpacing:'-.035em',margin:'0 0 24px'},'Cuide do rebanho ',C('span',{key:'a',style:{color:AC}},'antes'),' que o risco se espalhe.'),
+          C('p',{fontSize:'18.5px',lineHeight:1.6,color:'#cfc6a6',maxWidth:'500px',margin:'0 0 34px'},'O Agro Sentinel reúne sensores, clima e registros do rebanho para indicar qual lote avaliar, qual o risco sanitário e por que agir antes da perda.'),
+          C('div',{display:'flex',gap:'14px',flexWrap:'wrap',marginBottom:'30px'},
+            C('button',{onClick:this.go('produto'),style:{fontFamily:'Hanken Grotesk',cursor:'pointer',border:'none',background:AC,color:'#22301B',fontWeight:700,fontSize:'16px',padding:'16px 26px',borderRadius:'13px',boxShadow:'0 10px 30px rgba(233,162,60,.32)'}},'Solicitar demonstração →'),
+            C('button',{onClick:this.go('produto'),style:{fontFamily:'Hanken Grotesk',cursor:'pointer',background:'rgba(255,255,255,.06)',color:'#F6F4EC',border:'1px solid rgba(255,255,255,.18)',fontWeight:600,fontSize:'16px',padding:'16px 26px',borderRadius:'13px'}},'Conhecer a plataforma ↗')),
+          C('div',{display:'flex',gap:'26px',flexWrap:'wrap'}, ...['Manejo mais preciso','Menos perdas no rebanho','Mais bem-estar animal'].map((t,i)=>C('span',{key:i,display:'flex',alignItems:'center',gap:'8px',fontSize:'14px',color:'#cfc6a6'},C('span',{key:'c',style:{color:AC}},'✓'),t)))),
+        heroMock),
+      C('div',{position:'relative',borderTop:'1px solid rgba(233,162,60,.14)',background:'rgba(16,24,10,.5)',overflow:'hidden',padding:'16px 0'},
+        C('div',{display:'flex',width:'max-content',gap:'48px',animation:'marquee 26s linear infinite',willChange:'transform'},
+          C('div',{key:'a',display:'flex',gap:'48px'},...tickerEls),
+          C('div',{key:'b',display:'flex',gap:'48px'},...tickerEls.map((e,i)=>React.cloneElement(e,{key:'b'+i}))))));
+
+    const sinais=[['Queda no consumo de ração/água','Redução do apetite pode indicar enfermidade.','#D94F4F'],['Temperatura corporal elevada','Febre detectada por sensores de brinco.','#D94F4F'],['Alteração de comportamento','Mudanças na atividade e socialização do lote.','#E0A21A'],['Estresse térmico','Calor acumulado acima do conforto animal.','#E0A21A'],['Baixa movimentação','Animais menos ativos que o padrão do lote.','#E0A21A'],['Variação de peso','Ganho ou perda fora do esperado.','#E9A23C'],['Possível risco sanitário','Anomalias que sugerem avaliação veterinária.','#D94F4F'],['Lotação e conforto','Densidade e ambiência do piquete ou galpão.','#2E9B5E']];
+    const sinaisSec=C('section',{id:'a-2',maxWidth:'1240px',margin:'0 auto',padding:'104px 32px'},
+      C('div',{'data-reveal':true,display:'flex',alignItems:'end',justifyContent:'space-between',gap:'30px',flexWrap:'wrap',marginBottom:'46px'},
+        C('div',{maxWidth:'620px'}, C('div',{fontFamily:mono,fontSize:'12px',letterSpacing:'.2em',color:ACD,textTransform:'uppercase',marginBottom:'18px'},'Sinais monitorados'), C('h2',{fontFamily:bric,fontWeight:700,fontSize:'44px',lineHeight:1.04,letterSpacing:'-.03em',margin:0,color:DEEP},'Os sinais que antecipam a perda no rebanho.')),
+        C('p',{fontSize:'15.5px',color:'#6b6553',maxWidth:'340px',margin:0,lineHeight:1.6},'Cada sinal é cruzado com o histórico do lote para virar um nível de risco e uma prioridade de avaliação.')),
+      C('div',{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'16px'},
+        ...sinais.map((g,i)=>C('div',{key:i,'data-reveal':true,background:'#fff',border:'1px solid #e7e2d4',borderRadius:'16px',padding:'22px',boxShadow:'0 1px 2px rgba(34,48,27,.04)'}, C('span',{key:'d',display:'inline-flex',width:'9px',height:'9px',borderRadius:'3px',marginBottom:'18px',background:g[2]}), C('h3',{key:'t',fontFamily:bric,fontWeight:600,fontSize:'16.5px',margin:'0 0 8px',lineHeight:1.2,color:DEEP},g[0]), C('p',{key:'p',fontSize:'13.5px',color:'#6b6553',lineHeight:1.5,margin:0},g[1])))));
+
+    const passos=[['01','Coletamos os sinais','Sensores de cocho, brincos, balança, clima e registros do rebanho.'],['02','Identificamos anomalias','A plataforma compara a evolução dos lotes e detecta alterações relevantes.'],['03','Classificamos o risco','Os dados viram lotes de atenção e níveis de risco sanitário.'],['04','Indicamos onde agir','Você recebe o lote, o motivo e a prioridade de avaliação.']];
+    const comoSec=C('section',{id:'a-1',background:'#F1EFE5',borderTop:'1px solid #e7e2d4',borderBottom:'1px solid #e7e2d4'},
+      C('div',{maxWidth:'1240px',margin:'0 auto',padding:'90px 32px',display:'grid',gridTemplateColumns:'.9fr 1.1fr',gap:'64px',alignItems:'start'},
+        C('div',{'data-reveal':true,position:'sticky',top:'100px'}, C('div',{fontFamily:mono,fontSize:'12px',letterSpacing:'.2em',color:ACD,textTransform:'uppercase',marginBottom:'18px'},'Como funciona'), C('h2',{fontFamily:bric,fontWeight:700,fontSize:'44px',lineHeight:1.02,letterSpacing:'-.03em',margin:'0 0 18px',color:DEEP},'Dados do rebanho que viram ',C('span',{key:'a',style:{color:ACD}},'prioridade de manejo.')), C('p',{fontSize:'17px',color:'#6b6553',lineHeight:1.6,margin:'0 0 26px'},'O Agro Sentinel conecta fontes que normalmente ficam separadas e traduz a leitura técnica em decisões claras para o dia a dia da pecuária.'), C('span',{onClick:this.go('produto'),style:{cursor:'pointer',display:'inline-flex',alignItems:'center',gap:'8px',fontWeight:700,color:ACD,borderBottom:'2px solid '+AC,paddingBottom:'3px'}},'Explorar a plataforma →')),
+        C('div',{display:'flex',flexDirection:'column',gap:'14px'}, ...passos.map((s,i)=>C('div',{key:i,'data-reveal':true,display:'flex',gap:'18px',background:'#fff',border:'1px solid #e7e2d4',borderRadius:'16px',padding:'24px',boxShadow:'0 1px 2px rgba(34,48,27,.04)'}, C('div',{key:'n',flex:'none',fontFamily:mono,fontWeight:600,fontSize:'14px',color:'#fff',background:'linear-gradient(135deg,#B9791F,#22301B)',width:'46px',height:'46px',borderRadius:'12px',display:'flex',alignItems:'center',justifyContent:'center'},s[0]), C('div',{key:'x'}, C('h3',{fontFamily:bric,fontWeight:600,fontSize:'19px',margin:'0 0 6px',color:DEEP},s[1]), C('p',{fontSize:'15px',color:'#6b6553',lineHeight:1.55,margin:0},s[2])))))));
+
+    const cta=C('section',{maxWidth:'1240px',margin:'0 auto',padding:'104px 32px'},
+      C('div',{'data-reveal':true,position:'relative',overflow:'hidden',background:'radial-gradient(120% 140% at 85% 0%,#2c3d1f,#22301B 55%)',borderRadius:'30px',padding:'72px 60px',color:'#F6F4EC'},
+        C('div',{position:'absolute',right:'-60px',top:'-60px',width:'340px',height:'340px',opacity:.5,animation:'spinSlow 40s linear infinite',dangerouslySetInnerHTML:{__html:'<svg width="340" height="340" viewBox="0 0 340 340" fill="none"><g stroke="#E9A23C" stroke-width="1" opacity="0.3"><circle cx="170" cy="170" r="150" stroke-dasharray="4 6"/><circle cx="170" cy="170" r="110"/><circle cx="170" cy="170" r="70" stroke-dasharray="2 5"/></g></svg>'}}),
+        C('div',{position:'relative',maxWidth:'680px'}, C('h2',{fontFamily:bric,fontWeight:700,fontSize:'48px',lineHeight:1,letterSpacing:'-.035em',margin:'0 0 20px'},'Não é só um registro. É inteligência que mostra ',C('span',{key:'a',style:{color:AC}},'qual lote avaliar primeiro.')), C('p',{fontSize:'18px',color:'#cfc6a6',lineHeight:1.6,margin:'0 0 14px',maxWidth:'560px'},'Agende uma demonstração e veja, com os lotes da sua propriedade, como o Agro Sentinel prioriza avaliações antes da perda.'), C('p',{fontSize:'13px',color:'#a89a72',margin:'0 0 30px',maxWidth:'560px'},'A plataforma identifica sinais e riscos para orientar a avaliação — não substitui o médico-veterinário.'),
+          C('div',{display:'flex',gap:'14px',flexWrap:'wrap'}, C('button',{onClick:this.go('produto'),style:{fontFamily:'Hanken Grotesk',cursor:'pointer',border:'none',background:AC,color:'#22301B',fontWeight:700,fontSize:'16px',padding:'16px 28px',borderRadius:'13px',boxShadow:'0 10px 30px rgba(233,162,60,.3)'}},'Solicitar demonstração →'), C('button',{onClick:this.go('produto'),style:{fontFamily:'Hanken Grotesk',cursor:'pointer',background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.2)',color:'#F6F4EC',fontWeight:600,fontSize:'16px',padding:'16px 28px',borderRadius:'13px'}},'Ver a plataforma ↗')))));
+
+    const footer=C('footer',{borderTop:'1px solid #e7e2d4'},
+      C('div',{maxWidth:'1240px',margin:'0 auto',padding:'46px 32px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'24px',flexWrap:'wrap'},
+        C('div',{display:'flex',alignItems:'center',gap:'11px'}, C('div',{width:'30px',height:'30px',borderRadius:'9px',background:'linear-gradient(135deg,#E9A23C,#B9791F)'}), C('span',{fontFamily:bric,fontWeight:700,fontSize:'17px',color:DEEP},'Agro Sentinel · Vida Animal')),
+        C('p',{fontSize:'13px',color:'#9a937f',margin:0,maxWidth:'440px'},'Inteligência de monitoramento do rebanho. Identifica sinais, anomalias e níveis de risco para orientar a avaliação de campo — não substitui o médico-veterinário.'),
+        C('span',{fontFamily:mono,fontSize:'12px',color:'#9a937f'},'© 2026 Agro Sentinel')));
+
+    return C('div',{overflowX:'hidden',background:'#F6F4EC'}, header, hero, sinaisSec, comoSec, cta, footer);
+  }
+}
+</script>
+</body>
+</html>
